@@ -28,7 +28,7 @@ const railLabel =
       <section class="cover" aria-labelledby="lead-title">
         <div class="cover-main">
           <div class="eyb">
-            {featured.data.featured ? 'Featured' : 'Latest'} / Interview {pad(featured.data.number)} / {featured.data.role}
+            <span class="nw">{featured.data.featured ? 'Featured' : 'Latest'} / Interview {pad(featured.data.number)}</span><span class="nw eyb-role"><span class="eyb-sep"> / </span>{featured.data.role}</span>
           </div>
           <h1 id="lead-title"><a href={href(featured)}>{featured.data.title}</a></h1>
           {(featured.data.heroImage || featured.data.cardImage) && (
@@ -45,7 +45,7 @@ const railLabel =
           )}
           <p class="sub">{featured.data.intro}</p>
           <div class="hero-meta">
-            Recorded {featured.data.date} · <a href={href(featured)}>Read the interview →</a>
+            <span class="nw">Recorded {featured.data.date} ·</span> <a class="nw" href={href(featured)}>Read the interview →</a>
           </div>
         </div>
 
@@ -102,7 +102,7 @@ const railLabel =
 
     <section class="arch" aria-labelledby="arch-h">
       <div class="arch-top">
-        <h2 class="arch-h" id="arch-h">The archive <span>/ {archive.length} more</span></h2>
+        <h2 class="arch-h" id="arch-h"><span class="nw">The archive</span> <span class="nw">/ {archive.length} more</span></h2>
         <a class="sec-link" href="/interviews">All {all.length} interviews →</a>
       </div>
       {archive.map((i) => {
@@ -366,7 +366,7 @@ const railLabel =
 
   .arow {
     display: grid;
-    grid-template-columns: 112px 46px minmax(0, 1fr) minmax(150px, 210px) 108px;
+    grid-template-columns: 112px 46px minmax(0, 1fr) minmax(170px, 270px) 108px;
     gap: 8px 16px;
     align-items: center;
     padding: 18px 0;
@@ -462,6 +462,46 @@ const railLabel =
     .arow-img { width: 96px; }
     .arow-main h3 { font-size: 16px; }
     .rail .qcard blockquote { font-size: 19px; }
+  }
+
+  .nw { white-space: nowrap; }
+  @media (max-width: 560px) {
+    .eyb-role { display: block; }
+    .eyb-sep { display: none; }
+  }
+  @media (max-width: 480px) {
+    .arch-top { flex-direction: column; align-items: flex-start; gap: 4px; }
+  }
+
+  /* Phones and small tablets: one consistent quote style in "In their words", so it no longer
+     repeats the look of Bobby's blue quote card just above it. */
+  @media (max-width: 820px) {
+    .voices { padding: 36px 0 40px; }
+    .voices .sec-h { margin-bottom: 6px; }
+    .voices-grid { gap: 0; }
+    .vq,
+    .vq.vq-lead {
+      padding: 22px 0 24px 18px;
+      border-top: 0;
+      border-left: 3px solid var(--blue);
+      background: none;
+      color: var(--ink);
+    }
+    .vq + .vq { border-top: 1px solid var(--line); }
+    .vq .n,
+    .vq.vq-lead .n { color: var(--blue); opacity: 1; }
+    .vq blockquote,
+    .vq.vq-lead blockquote {
+      margin: 8px 0 12px;
+      color: var(--ink);
+      font-size: 20px;
+      line-height: 1.32;
+    }
+    .vq cite,
+    .vq.vq-lead cite { color: var(--mut); opacity: 1; }
+    .vq:hover blockquote,
+    .vq.vq-lead:hover blockquote { color: var(--blue); }
+    .vq.vq-lead:hover { background: none; }
   }
 
   @media (prefers-reduced-motion: reduce) {
