@@ -29,7 +29,7 @@ const archive = all.filter(i => i.id !== featured?.id).map(({ id, data }, index)
   description="Interviews with the people who make music work. Each conversation gets into how they got started, how they make a living, and what building a life in music actually takes."
   image={leadPhoto}
 >
-  <main class="wrap issue">
+  <main id="main" class="wrap issue">
     {featured && lead && (
       <section class:list={['lead', { 'text-only': !leadPhoto }]} aria-labelledby="cover-title">
         <div class="cover-heading">
@@ -88,14 +88,6 @@ const archive = all.filter(i => i.id !== featured?.id).map(({ id, data }, index)
 </Base>
 
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800;125,900&display=swap');
-  .issue {
-    --display: 'Archivo Expanded', 'Archivo', Arial, sans-serif;
-    --sans: 'Archivo', Arial, sans-serif;
-  }
-  :global(.wrap) { max-width: 1280px; padding-inline: clamp(20px, 4vw, 52px); }
-  :global(.top) { border-bottom-color: var(--ink); }
-  :global(.brand) { font-size: clamp(18px, 2vw, 26px); line-height: 1.1; }
   .mono { font: 500 12px/1.4 'IBM Plex Mono', monospace; letter-spacing: .055em; text-transform: uppercase; }
   .lead {
     display: grid; grid-template-columns: 1fr 1.08fr;
@@ -110,17 +102,6 @@ const archive = all.filter(i => i.id !== featured?.id).map(({ id, data }, index)
   h1, h2, .inbox strong { font-family: var(--display); font-stretch: 125%; }
   h1 a:hover { color: var(--blue); }
   h1 { margin-top: 19px; font-weight: 900; font-size: clamp(38px, 4.1vw, 61px); line-height: 1.01; letter-spacing: -.04em; text-wrap: balance; }
-  .print {
-    grid-area: photo; align-self: center; position: relative; margin: 6px 9px 8px 0;
-    padding: 9px 9px 0; color: white; background: var(--ink);
-    box-shadow: 7px 7px 0 var(--blue); transform: rotate(1deg);
-  }
-  .print::before {
-    content: ''; position: absolute; z-index: 1; width: 82px; height: 23px;
-    top: -9px; left: 42%; background: #e4ddc9; opacity: .92; transform: rotate(-5deg);
-    clip-path: polygon(2% 0, 99% 2%, 97% 31%, 100% 54%, 96% 100%, 0 96%, 3% 67%, 0 32%);
-  }
-  .print img { display: block; width: 100%; height: auto; }
   figcaption { display: flex; align-items: center; gap: 14px; padding: 14px 6px 16px; font: 400 14px/1.4 var(--sans); }
   figcaption strong { display: block; font-size: 18px; }
   .plate { flex: none; padding-right: 14px; border-right: 1px solid #797c81; }
@@ -155,9 +136,7 @@ const archive = all.filter(i => i.id !== featured?.id).map(({ id, data }, index)
   .inbox .mono { flex: none; }
   .inbox:hover strong { text-decoration: underline; }
   .contact { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; margin: 12px 0 22px; font-size: 14px; }
-  .contact a, :global(footer a) { display: inline-flex; align-items: center; min-height: 44px; }
-  :global(footer) { align-items: center; }
-  .issue a:focus-visible, :global(.top :focus-visible), :global(footer a:focus-visible) { outline: 3px solid var(--blue); outline-offset: 3px; }
+  .contact a { display: inline-flex; align-items: center; min-height: 44px; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
   @media (max-width: 799px) {
@@ -176,10 +155,6 @@ const archive = all.filter(i => i.id !== featured?.id).map(({ id, data }, index)
     .story:first-child h3 { font-size: 26px; }
   }
   @media (max-width: 720px) {
-    :global(.nav-toggle) { width: 44px; height: 44px; padding: 10px; }
-    :global(body:not(.nav-open) .nav) { visibility: hidden; }
-    :global(.top) { padding-block: 10px; }
-    :global(.brand) { padding-block: 13px; }
     .lead { padding: 32px 0; }
     .archive-head { padding: 16px 0 10px; }
     .inbox { align-items: start; flex-direction: column; padding: 20px; }

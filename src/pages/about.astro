@@ -4,27 +4,75 @@ import { Image } from 'astro:assets';
 import damonPlaying from '../assets/about/damon-playing.jpg';
 ---
 <Base
-  title="About — The Session Notes"
+  title="About | The Session Notes"
   current="about"
-  description="The Session Notes is an interview publication by Damon Uyehara about the working music world — the players, teachers, engineers, and industry people doing the daily work of a music career."
+  description="The Session Notes is an interview publication by Damon Uyehara about the players, teachers, engineers, and industry people doing the daily work of a music career."
+  image={damonPlaying}
 >
-  <div class="wrap">
-    <section class="about">
-      <div class="kicker">About the project</div>
-      <h1>Most music writing talks to the famous. This talks to everyone else.</h1>
-      <p>The Session Notes is a series of interviews with the people who make music work: the players, teachers, engineers, bookers, managers, and label people doing the day-to-day work of a music career. Each conversation gets into how they got started, how they make a living, and what building a life in music actually takes.</p>
-      <p>New interviews come regularly, and the goal is simple: to build an honest record of the working music world, one conversation at a time.</p>
-
-      <figure class="about-photo">
-        <Image src={damonPlaying} alt="Damon Uyehara playing snare drum" widths={[600, 1000, 1400]} sizes="(max-width: 760px) 100vw, 720px" />
+  <main id="main" class="wrap about">
+    <header class="about-cover">
+      <div>
+        <p class="stamp">About the project</p>
+        <h1 class="display">Most music writing talks to the famous. This talks to everyone else.</h1>
+      </div>
+      <figure class="print">
+        <Image src={damonPlaying} alt="Damon Uyehara playing snare drum" widths={[400, 640, 900, 1200]}
+          sizes="(min-width: 1280px) 545px, (min-width: 860px) 44vw, (min-width: 700px) 610px, 90vw"
+          loading="eager" />
+        <figcaption>Damon Uyehara</figcaption>
       </figure>
+    </header>
 
-      <div class="kicker">About the writer</div>
-      <p>The Session Notes is written by Damon Uyehara, a senior at Fremont High School in Sunnyvale, California.</p>
-      <p>Damon came up through high school band and drumline. In 2026 he marched snare with Blue Devils C, playing in stadiums like the Rose Bowl and Stanford Stadium. Being around that world made him curious about how working musicians and artists actually grow, what their process looks like, and how the business side really works.</p>
-      <p>This project is his way of finding out, by talking to the people already inside the industry. Damon wants to build a career in music, supporting artists and helping the scene grow, and these conversations are where that starts.</p>
-
-      <a class="back" href="/contact">Get in touch →</a>
+    <section>
+      <h2 class="display">The Session Notes</h2>
+      <div>
+        <p>The Session Notes is a series of interviews with the people who make music work: the players, teachers, engineers, bookers, managers, and label people doing the day-to-day work of a music career. Each conversation gets into how they got started, how they make a living, and what building a life in music actually takes.</p>
+        <p>New interviews come regularly, and the goal is simple: to build an honest record of the working music world, one conversation at a time.</p>
+        <a class="text-link" href="/interviews/">All interviews <span aria-hidden="true">→</span></a>
+      </div>
     </section>
-  </div>
+    <section>
+      <h2 class="display">About the writer</h2>
+      <div>
+        <p>The Session Notes is written by Damon Uyehara, a senior at Fremont High School in Sunnyvale, California.</p>
+        <p>Damon came up through high school band and drumline. In 2026 he marched snare with Blue Devils C, playing in stadiums like the Rose Bowl and Stanford Stadium. Being around that world made him curious about how working musicians and artists actually grow, what their process looks like, and how the business side really works.</p>
+        <p>This project is his way of finding out, by talking to the people already inside the industry. Damon wants to build a career in music, supporting artists and helping the scene grow, and these conversations are where that starts.</p>
+        <a class="text-link" href="/contact">Get in touch <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </main>
 </Base>
+
+<style>
+  .about-cover {
+    padding-block: var(--page-space);
+    display: grid;
+    grid-template-areas: 'title' 'photo';
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    align-items: center;
+  }
+  h1 { margin-top: 20px; font-size: clamp(27px, 8.4vw, 48px); }
+  .print { width: min(calc(100% - 14px), 630px); justify-self: center; }
+  figcaption { padding: 13px 6px 15px; font: 700 18px/1.3 var(--sans); }
+  section {
+    border-top: 1px solid var(--line);
+    padding-block: clamp(26px, 4vw, 54px);
+    display: grid;
+    gap: 18px;
+  }
+  section:first-of-type { border-top: 4px solid var(--ink); }
+  h2 { font-size: clamp(24px, 2.6vw, 36px); }
+  section p { font-size: clamp(17px, 1.5vw, 19px); line-height: 1.68; text-wrap: pretty; margin-bottom: 1em; }
+  section a { display: inline-flex; gap: 8px; min-height: 44px; align-items: center; }
+  @media (min-width: 860px) {
+    .about-cover {
+      grid-template-areas: 'title photo';
+      grid-template-columns: 1fr 1.05fr;
+      gap: clamp(36px, 5vw, 72px);
+    }
+    h1 { font-size: clamp(36px, 3.7vw, 53px); }
+    section { grid-template-columns: 1fr minmax(0, 62%); gap: 6%; }
+    section div { max-width: 690px; }
+  }
+</style>

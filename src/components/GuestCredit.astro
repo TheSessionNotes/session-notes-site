@@ -1,0 +1,29 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  data: CollectionEntry<'interviews'>['data'];
+  inHeadline?: boolean;
+}
+
+const { data, inHeadline = false } = Astro.props;
+const guest = data.pullquoteBy;
+const suffix = ` · ${guest}`;
+// Earlier interviews include the guest's name at the end of the role.
+const hasSuffix = guest && data.role.endsWith(suffix);
+const role = hasSuffix ? data.role.slice(0, -suffix.length) : data.role;
+const showName = guest && !role.includes(guest) && !(inHeadline && data.title.includes(guest));
+---
+<p class="caption guest-credit">
+  {showName && <strong>{guest}</strong>}
+  <span>{role}{hasSuffix && !showName && <span class="repeated-name">{suffix}</span>}</span>
+</p>
+
+<style>
+  .guest-credit { display: grid; gap: 3px; letter-spacing: .035em; }
+  .guest-credit strong { color: var(--blue); font-weight: 600; }
+  .guest-credit span { text-wrap: balance; }
+  @media (max-width: 1000px) {
+    .repeated-name { display: none; }
+  }
+</style>

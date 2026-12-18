@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import GuestCredit from '../../components/GuestCredit.astro';
 import { getCollection, render } from 'astro:content';
 
 export async function getStaticPaths() {
@@ -10,25 +11,40 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { Content } = await render(entry);
 const d = entry.data;
-const pad = (n) => String(n).padStart(2, '0');
+const number = String(d.number).padStart(2, '0');
 ---
 <Base
-  title={`${d.title} — The Session Notes`}
+  title={`${d.title} | The Session Notes`}
+  current="interviews"
   description={d.intro}
   image={d.heroImage ?? d.cardImage}
   type="article"
   publishedDate={d.date}
 >
-  <div class="wrap">
-    <article class="article">
-      <div class="kicker">Interview {pad(d.number)} / {d.role}</div>
-      <h1>{d.title}</h1>
-      <div class="meta">Recorded {d.date} · Edited for length and clarity</div>
-      <p class="intro">{d.intro}</p>
+  <main id="main" class="wrap">
+    <article class="interview">
+      <header class="opener">
+        <div class="dateline">
+          <span class="stamp">Interview {number}</span>
+          <span class="label">Recorded {d.date}</span>
+        </div>
+        <GuestCredit data={d} inHeadline />
+        <h1 class="display">{d.title}</h1>
+        <div class="credit">
+          <a href="/about/">Interview by <b>Damon Uyehara</b></a>
+          <span>Edited for length and clarity</span>
+        </div>
+      </header>
+
+      <p class="standfirst">{d.intro}</p>
       <div class="prose">
         <Content />
       </div>
-      <a class="back" href="/">← All interviews</a>
+
+      <nav class="end-links label" aria-label="Interview navigation">
+        <a href="/interviews/"><span aria-hidden="true">←</span> All interviews</a>
+        <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+      </nav>
     </article>
-  </div>
+  </main>
 </Base>
