@@ -12,6 +12,7 @@ const {
 import '../styles/global.css';
 
 const siteName = 'The Session Notes';
+const interviewLocation = type === 'article' ? 'location' : 'page';
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = image ? new URL(image.src, Astro.site).href : new URL('/favicon.svg', Astro.site).href;
 
@@ -67,18 +68,20 @@ const schema = type === 'article'
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Expanded:wght@700;800;900&family=Archivo:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800;125,900&display=swap" rel="stylesheet" />
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />
 </head>
 <body>
-  <header class="wrap">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap" id="top">
     <div class="top">
       <a href="/" class="brand">The Session <b>Notes</b></a>
-      <button class="nav-toggle" aria-label="Menu" aria-expanded="false" onclick="document.body.classList.toggle('nav-open'); this.setAttribute('aria-expanded', document.body.classList.contains('nav-open'))">
+      <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navigation">
         <span></span><span></span><span></span>
       </button>
-      <nav class="nav">
+      <nav id="navigation" class="nav" aria-label="Main">
         <a href="/" aria-current={current === 'home' ? 'page' : undefined}>Latest</a>
-        <a href="/interviews" aria-current={current === 'interviews' ? 'page' : undefined}>Interviews</a>
+        <a href="/interviews" aria-current={current === 'interviews' ? interviewLocation : undefined}>Interviews</a>
         <a href="/about" aria-current={current === 'about' ? 'page' : undefined}>About</a>
         <a href="/contact" aria-current={current === 'contact' ? 'page' : undefined}>Contact</a>
         <a href="/subscribe" aria-current={current === 'subscribe' ? 'page' : undefined}>Subscribe</a>
@@ -94,5 +97,28 @@ const schema = type === 'article'
       <span><a href="/subscribe">Subscribe</a> · An interview project · 2026</span>
     </footer>
   </div>
+  <script>
+    const toggle = document.querySelector<HTMLButtonElement>('.nav-toggle')!;
+    const header = document.querySelector('#top')!;
+
+    function setMenu(open: boolean) {
+      toggle.setAttribute('aria-expanded', String(open));
+      document.body.classList.toggle('nav-open', open);
+    }
+
+    toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        setMenu(false);
+        toggle.focus();
+      }
+    });
+    function closeOutside(event: Event) {
+      if (event.target instanceof Node && !header.contains(event.target)) setMenu(false);
+    }
+    document.addEventListener('click', closeOutside);
+    document.addEventListener('focusin', closeOutside);
+    matchMedia('(max-width: 720px)').addEventListener('change', () => setMenu(false));
+  </script>
 </body>
 </html>

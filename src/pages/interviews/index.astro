@@ -1,36 +1,96 @@
 ---
 import Base from '../../layouts/Base.astro';
+import GuestCredit from '../../components/GuestCredit.astro';
 import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
+
 const all = (await getCollection('interviews')).sort((a, b) => b.data.number - a.data.number);
-const pad = (n) => String(n).padStart(2, '0');
 ---
 <Base
-  title="Interviews — The Session Notes"
+  title="Interviews | The Session Notes"
   current="interviews"
   description="Every interview from The Session Notes: musicians, producers, engineers, and industry people talking honestly about building a career in music."
 >
-  <div class="wrap">
-    <div class="arch-h" style="margin-top:44px">Every Interview — {all.length} total</div>
-    <section class="grid-cards">
-      {all.map(i => (
-        <a class={`gcard ${i.data.cardImage ? 'has-img' : 'no-img'}`} href={`/interviews/${i.id}`}>
-          {i.data.cardImage ? (
-            <div class="gcard-img">
-              <Image src={i.data.cardImage} alt={i.data.cardAlt ?? i.data.title} widths={[300, 500]} sizes="(max-width: 700px) 100vw, 360px" />
-              <span class="gcard-no">{pad(i.data.number)}</span>
-            </div>
-          ) : (
-            <div class="gcard-blank">
-              <span class="gcard-no-lg">{pad(i.data.number)}</span>
-            </div>
-          )}
-          <div class="gcard-body">
-            <div class="gcard-role">{i.data.role}</div>
-            <h3>{i.data.title}</h3>
-          </div>
-        </a>
-      ))}
-    </section>
-  </div>
+  <main id="main" class="wrap collection">
+    <header class="index-heading">
+      <h1 class="display">The archive</h1>
+      <p class="label">{all.length} {all.length === 1 ? 'interview' : 'interviews'}</p>
+    </header>
+    <ol class="directory" role="list">
+      {all.map(({ id, data }, index) => {
+        const photo = data.cardImage ?? data.heroImage;
+        const alt = data.cardImage ? data.cardAlt : data.heroAlt;
+        return (
+          <li>
+            <a class="entry" href={`/interviews/${id}/`}>
+              <div class="portrait">
+                {photo && (
+                  <Image
+                    src={photo}
+                    alt={alt ?? ''}
+                    widths={[140, 220, 380, 540]}
+                    sizes="(min-width: 1280px) 178px, (min-width: 900px) 14vw, (min-width: 600px) 156px, 28vw"
+                    loading={index < 2 ? 'eager' : 'lazy'}
+                  />
+                )}
+                <span class="label" aria-label={`Interview ${data.number}`}>{String(data.number).padStart(2, '0')}</span>
+              </div>
+              <div class="details">
+                <GuestCredit {data} />
+                <h2>{data.title}</h2>
+                <p class="recorded caption">{data.date}<span aria-hidden="true">→</span></p>
+              </div>
+            </a>
+          </li>
+        );
+      })}
+    </ol>
+  </main>
 </Base>
+
+<style>
+  .collection { padding-block: var(--page-space); }
+  .index-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-bottom: clamp(16px, 3vw, 32px);
+    border-bottom: 4px solid var(--ink);
+  }
+  .index-heading .label { color: var(--blue); }
+  .directory { display: grid; list-style: none; }
+  .directory li { border-bottom: 1px solid var(--line); }
+  .entry {
+    display: grid;
+    grid-template-columns: min(30%, 156px) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(14px, 3.5vw, 26px);
+    height: 100%;
+    padding-block: clamp(18px, 2.2vw, 30px);
+  }
+  .portrait { position: relative; aspect-ratio: 4 / 5; background: var(--ink); }
+  .portrait img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 32%; }
+  .portrait .label { position: absolute; bottom: 0; left: 0; padding: 3px 8px; background: var(--blue); color: white; }
+  .details { overflow-wrap: anywhere; }
+  h2 {
+    font: 800 clamp(19px, 5.4vw, 28px)/1.13 var(--sans);
+    letter-spacing: -.025em;
+    margin: 8px 0 12px;
+    text-wrap: pretty;
+  }
+  .recorded { display: flex; align-items: center; gap: 12px; }
+  .recorded span { font: 500 18px/1 var(--sans); color: var(--blue); }
+  .entry:hover h2 { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+  @media (min-width: 900px) {
+    .directory { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(36px, 4vw, 64px); }
+    .entry { grid-template-columns: 32% minmax(0, 1fr); gap: clamp(18px, 2vw, 28px); }
+    h2 { font-size: clamp(22px, 2vw, 29px); margin-block: 12px 20px; }
+  }
+  @media (max-width: 440px) {
+    .index-heading h1 { font-size: 8vw; }
+    .index-heading .label { font-size: 11px; }
+    .recorded { letter-spacing: .025em; }
+  }
+</style>
